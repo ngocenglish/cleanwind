@@ -1,0 +1,76 @@
+{
+  "name": "cleanwind-vscode",
+  "displayName": "Cleanwind",
+  "version": "0.1.0",
+  "description": "VS Code extension for cleaning imports and Tailwind CSS class names with cleanwind.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "publisher": "cleanwind",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Formatters",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onCommand:cleanwind.fixCurrentFile",
+    "onCommand:cleanwind.checkCurrentFile",
+    "onCommand:cleanwind.fixWorkspace",
+    "onCommand:cleanwind.checkWorkspace"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cleanwind.fixCurrentFile",
+        "title": "Cleanwind: Fix Current File"
+      },
+      {
+        "command": "cleanwind.checkCurrentFile",
+        "title": "Cleanwind: Check Current File"
+      },
+      {
+        "command": "cleanwind.fixWorkspace",
+        "title": "Cleanwind: Fix Workspace"
+      },
+      {
+        "command": "cleanwind.checkWorkspace",
+        "title": "Cleanwind: Check Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "Cleanwind",
+      "properties": {
+        "cleanwind.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Run cleanwind on supported files before saving."
+        },
+        "cleanwind.configPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Path to a cleanwind config file, relative to the workspace folder. When omitted, cleanwind auto-detects configuration."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup src/extension.ts --format esm --platform node --external vscode --clean && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cleanwind/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0"
+  }
+}
