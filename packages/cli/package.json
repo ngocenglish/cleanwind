@@ -1,6 +1,6 @@
 {
   "name": "cleanwind",
-  "version": "0.1.2",
+  "version": "0.3.2",
   "description": "Clean imports and Tailwind CSS class names from the command line.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,8 @@
     "commander": "^12.1.0",
     "fast-glob": "^3.3.2",
     "jiti": "^2.4.2",
-    "magic-string": "^0.30.17"
+    "magic-string": "^0.30.17",
+    "prettier": "^3.4.2"
   },
   "devDependencies": {
     "@cleanwind/core": "workspace:*"

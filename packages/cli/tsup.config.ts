@@ -5,5 +5,13 @@ export default defineConfig({
   format: ["esm"],
   clean: true,
   noExternal: ["@cleanwind/core"],
-  external: ["@babel/parser", "@babel/types", "commander", "fast-glob", "jiti", "magic-string"]
+  external: [
+    "@babel/parser",
+    "@babel/types",
+    "commander",
+    "fast-glob",
+    "jiti",
+    "magic-string",
+    "prettier"
+  ]
 });
