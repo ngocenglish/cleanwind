@@ -1,11 +1,20 @@
 {
   "name": "cleanwind",
-  "version": "0.1.0",
-  "description": "CLI for cleaning imports and Tailwind CSS class names.",
+  "version": "0.1.2",
+  "description": "Clean imports and Tailwind CSS class names from the command line.",
   "type": "module",
   "license": "MIT",
+  "keywords": [
+    "cleanwind",
+    "tailwind",
+    "tailwindcss",
+    "imports",
+    "formatter",
+    "cli",
+    "typescript"
+  ],
   "bin": {
-    "cleanwind": "./dist/index.js"
+    "cleanwind": "dist/index.js"
   },
   "exports": {
     ".": {
@@ -14,14 +23,26 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsup src/index.ts --format esm --clean && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@cleanwind/core": "workspace:*",
-    "commander": "^12.1.0"
+    "@babel/parser": "^7.26.3",
+    "@babel/types": "^7.26.3",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.2",
+    "jiti": "^2.4.2",
+    "magic-string": "^0.30.17"
+  },
+  "devDependencies": {
+    "@cleanwind/core": "workspace:*"
   }
 }

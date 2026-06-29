@@ -16,7 +16,7 @@ const program = new Command();
 program
   .name("cleanwind")
   .description("Clean imports and Tailwind CSS class names.")
-  .version("0.1.0");
+  .version("0.1.2");
 
 program
   .command("check")

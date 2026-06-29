@@ -1,9 +1,18 @@
 {
   "name": "@cleanwind/core",
   "version": "0.1.0",
-  "description": "Core import and Tailwind class cleaning APIs for cleanwind.",
+  "description": "Core import and Tailwind CSS class cleaning APIs for cleanwind.",
   "type": "module",
   "license": "MIT",
+  "keywords": [
+    "cleanwind",
+    "tailwind",
+    "tailwindcss",
+    "imports",
+    "formatter",
+    "typescript",
+    "api"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -11,8 +20,13 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format esm --clean && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "tsc -p tsconfig.json --noEmit"

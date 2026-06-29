@@ -34,12 +34,28 @@ importers:
 
   packages/cli:
     dependencies:
-      "@cleanwind/core":
-        specifier: workspace:*
-        version: link:../core
+      "@babel/parser":
+        specifier: ^7.26.3
+        version: 7.29.7
+      "@babel/types":
+        specifier: ^7.26.3
+        version: 7.29.7
       commander:
         specifier: ^12.1.0
         version: 12.1.0
+      fast-glob:
+        specifier: ^3.3.2
+        version: 3.3.3
+      jiti:
+        specifier: ^2.4.2
+        version: 2.7.0
+      magic-string:
+        specifier: ^0.30.17
+        version: 0.30.21
+    devDependencies:
+      "@cleanwind/core":
+        specifier: workspace:*
+        version: link:../core
 
   packages/core:
     dependencies:

@@ -1,21 +1,120 @@
 # cleanwind
 
-`cleanwind` is a TypeScript-first CLI and core library for cleaning imports and Tailwind CSS class names in JavaScript and TypeScript projects.
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-first-3178c6.svg)](https://www.typescriptlang.org/)
 
-The package is split into reusable core logic and a small CLI wrapper so the same engine can power future integrations such as a VS Code extension.
+Clean up messy imports and Tailwind CSS classes before they hit your PR.
+
+`cleanwind` is a TypeScript-first CLI and core library that removes duplicate
+imports, organizes import groups, deduplicates Tailwind CSS classes, sorts
+utilities, and reports class conflicts in JavaScript and TypeScript projects.
+
+Use it as a fast local cleanup command, a staged-file pre-commit check, or the
+engine behind editor and workflow integrations.
+
+## Why cleanwind?
+
+- Clean imports and Tailwind classes with one tool.
+- Remove duplicate import specifiers and duplicate utility classes.
+- Merge imports from the same module and keep side-effect imports safe.
+- Sort package, alias, and relative imports into stable groups.
+- Sort Tailwind CSS utilities into a predictable order.
+- Detect conflicting utilities like `p-2 p-4` without guessing which one to keep.
+- Reuse the same engine from the CLI, the core workspace package, or the VS Code package.
 
 ## Installation
+
+Install from npm:
 
 ```sh
 pnpm add -D cleanwind
 ```
 
-## Usage
+You can also use npm, yarn, or bun:
+
+```sh
+npm install -D cleanwind
+yarn add -D cleanwind
+bun add -d cleanwind
+```
+
+## Quick Start
 
 ```sh
 pnpm cleanwind check
 pnpm cleanwind fix
 pnpm cleanwind fix --staged
+```
+
+`check` reports cleanup opportunities. `fix` writes changes. `fix --staged`
+limits cleanup to staged Git files, which makes it useful before commits.
+
+## What It Fixes
+
+### Imports
+
+`cleanwind` removes unused import specifiers, merges duplicated imports from the
+same module, sorts specifiers, and groups import sources in this order:
+
+1. packages
+2. `@/` aliases
+3. relative imports
+
+Side-effect imports are preserved.
+
+```ts
+import "./globals.css";
+import { Button } from "@/components/button";
+import React, { useMemo } from "react";
+import { cn } from "@/lib/cn";
+import { useState } from "react";
+```
+
+becomes:
+
+```ts
+import React, { useMemo, useState } from "react";
+
+import { Button } from "@/components/button";
+import { cn } from "@/lib/cn";
+
+import "./globals.css";
+```
+
+### Tailwind CSS Classes
+
+`cleanwind` removes duplicated classes and sorts utility classes in a stable
+Tailwind-style order.
+
+```tsx
+<div className="text-lg p-4 p-4 flex bg-red-500" />
+```
+
+becomes:
+
+```tsx
+<div className="flex p-4 text-lg bg-red-500" />
+```
+
+### Conflict Detection
+
+Conflicting utilities are reported but not automatically fixed:
+
+- `p-2 p-4`
+- `text-sm text-lg`
+- `bg-red-500 bg-blue-500`
+- `flex block`
+- `hidden flex`
+
+The core API returns conflicts as structured data:
+
+```ts
+interface Conflict {
+  file: string;
+  line: number;
+  conflictingClasses: string[];
+  suggestion: string;
+}
 ```
 
 ## CLI
@@ -60,52 +159,10 @@ export default {
 };
 ```
 
-## Import Cleaning
+## Core API
 
-`cleanwind` removes unused import specifiers, merges duplicated imports from the same module, sorts specifiers, and groups import sources in this order:
-
-1. packages
-2. `@/` aliases
-3. relative imports
-
-Groups are separated by one blank line. Side-effect imports are preserved.
-
-## Tailwind Cleaning
-
-`cleanwind` removes duplicated classes and sorts utility classes in a Tailwind-style order:
-
-```tsx
-<div className="text-lg p-4 p-4 flex bg-red-500" />
-```
-
-becomes:
-
-```tsx
-<div className="flex p-4 text-lg bg-red-500" />
-```
-
-## Conflict Detection
-
-Conflicting utilities are reported but not automatically fixed:
-
-- `p-2 p-4`
-- `text-sm text-lg`
-- `bg-red-500 bg-blue-500`
-- `flex block`
-- `hidden flex`
-
-The core API returns conflicts as:
-
-```ts
-interface Conflict {
-  file: string;
-  line: number;
-  conflictingClasses: string[];
-  suggestion: string;
-}
-```
-
-## API
+The reusable engine lives in `packages/core`. The published CLI bundles this
+engine so `cleanwind` can be installed without a separate core package.
 
 ```ts
 import { ImportCleaner, TailwindCleaner, check, fix } from "@cleanwind/core";
@@ -126,11 +183,24 @@ const projectCheck = await check({ cwd: process.cwd() });
 const projectFix = await fix({ cwd: process.cwd(), write: true });
 ```
 
-Every cleaner exposes `check()` and `fix()`, and project-level orchestration is available through `check()` and `fix()`.
+Every cleaner exposes `check()` and `fix()`. Project-level orchestration is
+available through `check()` and `fix()`.
+
+## VS Code
+
+This repository includes a VS Code extension package in `packages/vscode`. It
+uses `@cleanwind/core` and contributes commands for checking or fixing the
+current file and workspace.
+
+## Status
+
+`cleanwind` is currently `0.1.x`. It is suitable for early adoption, local
+cleanup workflows, and integration experiments. Review generated diffs before
+committing changes, especially when introducing it to a large existing codebase.
 
 ## Roadmap
 
-- VS Code extension using `@cleanwind/core`
+- publish the VS Code extension
 - richer Tailwind config awareness
 - framework-specific class extraction
 - SARIF and JSON output modes
